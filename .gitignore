@@ -24,7 +24,7 @@ pnpm-debug.log*
 .idea/
 
 # local-only design reference screenshots (not for public repo)
-design-reference:/
+design-reference/
 
 # local Claude Code permissions
 .claude/settings.local.json
