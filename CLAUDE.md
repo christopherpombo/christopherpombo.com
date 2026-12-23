@@ -28,7 +28,10 @@ truly needs it.
 - Accent: red #B23A31 — used ONLY for small labels/eyebrows, list arrows,
   and active/hover states. Never large red areas. (Darkened from #C8453B, which was 3.78:1 where text crosses a grid
   line; #B23A31 clears 4.5:1 on the paper, the grid lines, and white.)
-- Highlighter: a hand-swiped marker band behind one key word (`Highlight`,
+- Highlighter: a real highlighter stroke behind one key word — the band is
+  masked with a stroke cut from a photo (highlighter-1.webp, via
+  scripts/make-highlighter.py; photo by photosteve101, CC BY 2.0, so the
+  live site must carry a credit) and tinted to the color (`Highlight`,
   or `<span class="highlight highlight--<color>">` in markdown headings).
   Yellow, green, blue, pink, orange, purple at 70%, matching the App Store
   screenshots. One word per heading, max, and at most one on a case study
