@@ -209,14 +209,13 @@ button:focus-visible {
      (scripts/make-highlighter.py), stretched to the word and tinted. */
   -webkit-mask: url("../assets/paper/highlighter-1.webp") center / 100% 100% no-repeat;
   mask: url("../assets/paper/highlighter-1.webp") center / 100% 100% no-repeat;
-  transform: rotate(-1deg);
 }
 
-/* Not every swipe is the same: some run the other way. */
+/* Not every swipe is the same: some start from the other side. */
 .highlight--green::before,
 .highlight--pink::before,
 .highlight--purple::before {
-  transform: rotate(0.8deg) scaleX(-1);
+  transform: scaleX(-1);
 }
 
 .highlight--yellow { --highlight-band: var(--highlight-yellow); }

@@ -22,6 +22,19 @@ for n, box in BOXES.items():
     ys, xs = np.nonzero(dens > 0.4)                              # level the stroke
     ang = np.degrees(np.arctan(np.polyfit(xs, ys, 1)[0]))
     m = Image.fromarray((dens * 255).astype(np.uint8)).rotate(ang, resample=Image.BICUBIC, expand=True)
+    # Take the bow out: slide each column so the stroke's middle runs dead straight.
+    # The rough edges and streaks move with it, so it still looks hand-drawn.
+    d = np.asarray(m).astype(float)
+    rows = np.arange(d.shape[0])[:, None]
+    w = d.sum(axis=0)
+    mid = np.where(w > 0, (d * rows).sum(axis=0) / np.maximum(w, 1), np.nan)
+    ok = ~np.isnan(mid)
+    mid = np.interp(np.arange(d.shape[1]), np.nonzero(ok)[0], mid[ok])
+    mid = ndi.gaussian_filter1d(mid, 18, mode="nearest")
+    target = np.median(mid)
+    for x in range(d.shape[1]):
+        d[:, x] = np.interp(rows[:, 0] + (mid[x] - target), rows[:, 0], d[:, x], left=0, right=0)
+    m = Image.fromarray(d.round().astype(np.uint8))
     m = m.crop(m.point(lambda v: 255 if v > 60 else 0).getbbox())
     rgba = Image.merge("RGBA", [Image.new("L", m.size, 0)] * 3 + [m])
     rgba.save(f"{out}highlighter-{n}.webp", quality=80, method=6)
