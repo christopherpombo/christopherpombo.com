@@ -1,39 +1,30 @@
-"""Wear for the graph-paper background: a scuff/scratch overlay and two bits of tape.
+"""Wear for the graph-paper background: the creases of a real sheet and two bits of tape.
 Sources (Unsplash License, free to use and modify, no credit required):
-  scratches: unsplash.com/photos/itA0ybdIDTs   tape: unsplash.com/photos/L9pXCSkmyQM
-Usage: python make-paper-wear.py scratches.jpg tape.jpg src/assets/paper/"""
+  creased paper: unsplash.com/photos/NxbuURLQqp8   tape: unsplash.com/photos/L9pXCSkmyQM
+Usage: python make-paper-wear.py creased-paper.jpg tape.jpg src/assets/paper/"""
 import sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
 scr, tape, out = sys.argv[1:4]
-STRENGTH = 1.0
+CREASE = 0.5      # how hard the folds and fibres show
 
-# --- Scuffs: bright scratches on a black board -> a see-through overlay.
+# --- Creases: a photo of a softly wrinkled sheet -> a shading layer (CSS multiplies it over the grid).
 g = np.asarray(Image.open(scr).convert("L")).astype(float)
-H, W = g.shape
-seam = int(np.argmax(np.abs(np.diff(g.mean(axis=1)[int(H * .4):int(H * .7)]))) + H * .4)
-top, bot = g[20:seam - 25], g[seam + 25:H - 20]          # drop the board's join line
-ov = 60; t = np.linspace(1, 0, ov)[:, None]
-g = np.vstack([top[:-ov], top[-ov:] * t + bot[:ov] * (1 - t), bot[ov:]])
-g = g - ndi.gaussian_filter(g, 40)                         # remove the board's own shading
-s = np.clip(g / np.percentile(g, 99.7), 0, 1) ** 0.75
-s = np.clip((s - 0.22) / 0.78, 0, 1)                      # drop the film grain between scratches
-OUT_W = 1500
-im = Image.fromarray((s * 255).astype(np.uint8)).resize((OUT_W, round(OUT_W * s.shape[0] / s.shape[1])), Image.LANCZOS)
-s = np.asarray(im).astype(float) / 255
-f = 70                                                     # fade to nothing at the edges so it repeats cleanly
-wy = np.clip(np.minimum(np.arange(s.shape[0]), s.shape[0] - 1 - np.arange(s.shape[0])) / f, 0, 1)[:, None]
-wx = np.clip(np.minimum(np.arange(s.shape[1]), s.shape[1] - 1 - np.arange(s.shape[1])) / f, 0, 1)[None, :]
-s = s * wy * wx * STRENGTH
-aw = np.clip(s * 0.95, 0, 1)                               # pale scratch: rubs the printed lines away
-ad = np.clip(np.roll(s, (2, 1), (0, 1)) * 0.55, 0, 1)      # its darker edge: shows on blank paper
-a = 1 - (1 - aw) * (1 - ad)
-white, dark = np.array([253, 254, 255.0]), np.array([120, 136, 165.0])
-rgb = (white * aw[..., None] + dark * (ad * (1 - aw))[..., None]) / np.maximum(a, 1e-6)[..., None]
-Image.fromarray(np.dstack([rgb, a * 255]).round().astype(np.uint8), "RGBA").save(out + "scuffs.webp", quality=45, method=6, alpha_quality=55)
-print("scuffs", im.size)
+OUT_W = 1600
+g = np.asarray(Image.fromarray(g.astype(np.uint8)).resize((OUT_W, round(OUT_W * g.shape[0] / g.shape[1])), Image.LANCZOS)).astype(float)
+g = g / ndi.gaussian_filter(g, 260, mode="reflect")         # even out the lighting, keep the folds
+def wrap(a, ov, axis):                                      # cross-fade the far edge into the near one so it repeats
+    a = np.moveaxis(a, axis, 0); n = a.shape[0] - ov
+    t = np.linspace(0, 1, ov).reshape(-1, *([1] * (a.ndim - 1)))
+    out = a[:n].copy(); out[:ov] = a[:ov] * t + a[n:] * (1 - t)
+    return np.moveaxis(out, 0, axis)
+g = wrap(wrap(g, 220, 0), 220, 1)
+shade = 1 + (g - np.percentile(g, 80)) * CREASE
+im = Image.fromarray(np.clip(shade * 255, 0, 255).round().astype(np.uint8))
+im.save(out + "creases.webp", quality=62, method=6)
+print("creases", im.size)
 
 # --- Tape: black strips on white -> cream masking tape, keeping the real wrinkles and torn ends.
 T = Image.open(tape).convert("L")

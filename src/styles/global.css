@@ -51,11 +51,12 @@ body {
   background-image:
     url("../assets/paper/tape-1.webp"),
     url("../assets/paper/tape-2.webp"),
-    url("../assets/paper/scuffs.webp"),
+    url("../assets/paper/creases.webp"),
     url("../assets/paper/graph-paper.webp");
   /* Wear on top of the sheet (scripts/make-paper-wear.py): two bits of tape,
-     placed once, and a layer of real scratches that repeats on a different
-     rhythm from the paper so the pattern is hard to spot. */
+     placed once, and the creases of a real sheet, multiplied over the grid
+     and repeating on a different rhythm so the pattern is hard to spot. */
+  background-blend-mode: normal, normal, multiply, normal;
   background-repeat: no-repeat, no-repeat, repeat, repeat;
   background-position:
     right 6vw top 150px,
@@ -65,7 +66,7 @@ body {
   background-size:
     118px auto,
     118px auto,
-    1000px auto,
+    1500px auto,
     calc(var(--grid-size) * 20) calc(var(--grid-size) * 10);
 }
 
