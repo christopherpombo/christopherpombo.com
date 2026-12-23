@@ -11,7 +11,8 @@ truly needs it.
   and cut into a repeating 20 x 10 square tile (src/assets/paper/
   graph-paper.webp; 24px squares, heavier line every fifth). Lines are tinted
   no darker than #DCE5F2 so the red still clears 4.5:1. Rebuild it with
-  _Working/graph-paper/make_tile.py, never by hand. html is the plain base
+  scripts/make-graph-paper.py (Python with pillow, numpy, scipy; download the
+  scan first), never by hand. html is the plain base
   color so overscroll matches. Header/footer sit on the base color with a
   1.5px navy rule.
 - Ink: navy #1C2B4A for text, borders, filled buttons, and device bezels.

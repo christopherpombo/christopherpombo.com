@@ -47,7 +47,7 @@ body {
   background-color: var(--color-paper);
   /* A real sheet of engineering graph paper: a scan (CC0, Wikimedia Commons),
      recolored to the site's blue and cut to repeat. One square = --grid-size;
-     the tile is 20 x 10 squares at 2x. Rebuild: _Working/graph-paper/. */
+     the tile is 20 x 10 squares at 2x. Rebuild: scripts/make-graph-paper.py. */
   background-image: url("../assets/paper/graph-paper.webp");
   background-size: calc(var(--grid-size) * 20) calc(var(--grid-size) * 10);
 }
