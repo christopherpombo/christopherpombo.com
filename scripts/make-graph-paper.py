@@ -7,10 +7,10 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates
 
 src, out = sys.argv[1], sys.argv[2]
-SQ_X, SQ_Y, PX = 20, 10, 64           # squares per tile, output px per square (2x of 32)
+SQ_X, SQ_Y, PX = 20, 10, 44           # squares per tile, output px per square (2x of 22)
 PAPER = np.array([247, 249, 252.0])   # site paper
-INK = np.array([128, 184, 238.0])     # printed-ink blue, as on school graph paper     # blue the full-strength line reaches
-LINE_GAIN, GRAIN_GAIN, MAX_INK = 1.0, 1.1, 1.0
+INK = np.array([176, 192, 214.0])     # quiet grey-blue, as on drafting paper (not school-notebook blue)     # blue the full-strength line reaches
+LINE_GAIN, GRAIN_GAIN, MAX_INK = 0.8, 1.1, 1.0
 INK_GAMMA = 1.15                       # >1 lets the thin, worn parts of a line drop out
 
 im = np.asarray(Image.open(src).convert("RGB")).astype(float)
