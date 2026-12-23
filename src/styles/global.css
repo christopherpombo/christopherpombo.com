@@ -45,21 +45,11 @@ body {
   line-height: var(--line-height-body);
   color: var(--color-text);
   background-color: var(--color-paper);
-  /* Math graph paper, top layer first: paper grain (light and dark flecks,
-     so the lines look printed and the page never gets darker overall), a
-     heavier line every fifth square, then the fine squares. */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0.11 1'/%3E%3CfeFuncG type='discrete' tableValues='0.17 1'/%3E%3CfeFuncB type='discrete' tableValues='0.29 1'/%3E%3CfeFuncA type='table' tableValues='0.15 0 0.15'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='240' height='240' filter='url%28%23g%29'/%3E%3C/svg%3E"),
-    linear-gradient(var(--color-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px),
-    linear-gradient(var(--color-grid-fine) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid-fine) 1px, transparent 1px);
-  background-size:
-    240px 240px,
-    var(--grid-major) var(--grid-major),
-    var(--grid-major) var(--grid-major),
-    var(--grid-size) var(--grid-size),
-    var(--grid-size) var(--grid-size);
+  /* A real sheet of engineering graph paper: a scan (CC0, Wikimedia Commons),
+     recolored to the site's blue and cut to repeat. One square = --grid-size;
+     the tile is 20 x 10 squares at 2x. Rebuild: _Working/graph-paper/. */
+  background-image: url("../assets/paper/graph-paper.webp");
+  background-size: calc(var(--grid-size) * 20) calc(var(--grid-size) * 10);
 }
 
 h1,

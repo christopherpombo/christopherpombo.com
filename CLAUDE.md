@@ -5,12 +5,15 @@ the work, and how to get in touch. Astro, vanilla CSS, zero client-side JS unles
 truly needs it.
 
 ## Design system: "Field Notes" (tokens in src/styles/tokens.css)
-- Background: math graph paper on the whole page — #F7F9FC base, faint 1px
-  #E6ECF5 lines every 24px, a heavier #DCE5F2 line every fifth square, and a
-  soft paper grain on top (an inline SVG noise tile), all layered on body in
-  global.css. No line is darker than #DCE5F2, so the red still clears 4.5:1.
-  html is the plain base color so overscroll matches. Header/footer sit on
-  the base color with a 1.5px navy rule.
+- Background: a real sheet of engineering graph paper on the whole page — a
+  CC0 scan from Wikimedia Commons ("Engineering paper with ruler (cropped
+  scan).png"), recolored from green to the site's blue on the #F7F9FC paper
+  and cut into a repeating 20 x 10 square tile (src/assets/paper/
+  graph-paper.webp; 24px squares, heavier line every fifth). Lines are tinted
+  no darker than #DCE5F2 so the red still clears 4.5:1. Rebuild it with
+  _Working/graph-paper/make_tile.py, never by hand. html is the plain base
+  color so overscroll matches. Header/footer sit on the base color with a
+  1.5px navy rule.
 - Ink: navy #1C2B4A for text, borders, filled buttons, and device bezels.
   Muted text #4A5878.
 - Accent: red #B23A31 — used ONLY for small labels/eyebrows, list arrows,
