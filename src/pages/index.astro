@@ -263,13 +263,43 @@ const renderWidth = ({ width, height }: ImageMetadata) =>
     padding-top: calc(var(--space-4) + 4px);
   }
 
+  /* A real print taped to the page: white photo border, a soft shadow where
+     it lifts off the paper, and two strips of real tape on the top corners. */
   .photo-card {
+    position: relative;
     margin: 0;
-    background: var(--color-surface);
-    border: var(--border);
-    box-shadow: var(--shadow-hard);
-    padding: var(--space-2);
+    background: #fdfdfb;
+    padding: 10px;
+    box-shadow:
+      0 1px 1px rgb(28 43 74 / 0.18),
+      0 6px 14px -4px rgb(28 43 74 / 0.28),
+      0 18px 30px -14px rgb(28 43 74 / 0.3);
     transform: rotate(1.5deg);
+  }
+
+  .photo-card::before,
+  .photo-card::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -20px;
+    width: 92px;
+    aspect-ratio: 250 / 135;
+    background: url("../assets/paper/tape-2.webp") center / contain no-repeat;
+    filter: drop-shadow(0 1px 1px rgb(28 43 74 / 0.2));
+    pointer-events: none;
+  }
+
+  .photo-card::before {
+    left: -34px;
+    transform: rotate(-41deg);
+  }
+
+  .photo-card::after {
+    right: -34px;
+    aspect-ratio: 250 / 175;
+    background-image: url("../assets/paper/tape-1.webp");
+    transform: rotate(46deg);
   }
 
   /* The photos stack in the card and crossfade; the keyframes, cycle length,

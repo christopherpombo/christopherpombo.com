@@ -5,16 +5,33 @@ the work, and how to get in touch. Astro, vanilla CSS, zero client-side JS unles
 truly needs it.
 
 ## Design system: "Field Notes" (tokens in src/styles/tokens.css)
-- Background: graph paper on the whole page — #F7F9FC base with a 24px grid
-  of 1px #DCE5F2 lines (two linear-gradient layers on body). html is the
-  plain base color so overscroll matches. Header/footer sit on the base color
-  with a 1.5px navy rule.
+- Background: a real sheet of engineering graph paper on the whole page — a
+  CC0 scan from Wikimedia Commons ("Engineering paper with ruler (cropped
+  scan).png"), recolored from green to a printed-ink blue (#80B8EE at full
+  strength) on the #F7F9FC paper and cut into a repeating 20 x 10 square tile
+  (src/assets/paper/graph-paper.webp; 32px squares, heavier line every
+  fifth). His reference is a close-up of school graph paper: bold, slightly
+  fuzzy blue lines on clean paper, not dirty. The lines are darker than the
+  old #DCE5F2 grid, so small red text no longer clears 4.5:1 where it
+  crosses one (his look takes priority; revisit if he asks about
+  readability). Rebuild with scripts/make-graph-paper.py (Python with
+  pillow, numpy, scipy; download the scan first), never by hand. html is
+  the plain base color so overscroll matches. Header/footer sit on the base
+  color with a 1.5px navy rule.
+- Wear on the paper: it must read as paper, not a scratched surface (his
+  call). The soft creases and fibres of a real sheet (creases.webp,
+  multiplied over the grid, repeating off the paper's rhythm) and two bits
+  of masking tape placed once (tape-1/2.webp), all body background layers.
+  Both come from free Unsplash photos via scripts/make-paper-wear.py.
 - Ink: navy #1C2B4A for text, borders, filled buttons, and device bezels.
   Muted text #4A5878.
 - Accent: red #B23A31 — used ONLY for small labels/eyebrows, list arrows,
   and active/hover states. Never large red areas. (Darkened from #C8453B, which was 3.78:1 where text crosses a grid
   line; #B23A31 clears 4.5:1 on the paper, the grid lines, and white.)
-- Highlighter: a hand-swiped marker band behind one key word (`Highlight`,
+- Highlighter: a real highlighter stroke behind one key word — the band is
+  masked with a stroke cut from a photo (highlighter-1.webp, via
+  scripts/make-highlighter.py; photo by photosteve101, CC BY 2.0, so the
+  live site must carry a credit) and tinted to the color (`Highlight`,
   or `<span class="highlight highlight--<color>">` in markdown headings).
   Yellow, green, blue, pink, orange, purple at 70%, matching the App Store
   screenshots. One word per heading, max, and at most one on a case study

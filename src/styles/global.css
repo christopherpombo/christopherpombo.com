@@ -45,10 +45,20 @@ body {
   line-height: var(--line-height-body);
   color: var(--color-text);
   background-color: var(--color-paper);
+  /* A real sheet of engineering graph paper: a scan (CC0, Wikimedia Commons),
+     recolored to the site's blue and cut to repeat. One square = --grid-size;
+     the tile is 20 x 10 squares at 2x. Rebuild: scripts/make-graph-paper.py. */
   background-image:
-    linear-gradient(var(--color-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
+    url("../assets/paper/creases.webp"),
+    url("../assets/paper/graph-paper.webp");
+  /* The creases of a real sheet (scripts/make-paper-wear.py), multiplied over
+     the grid and repeating on a different rhythm so the pattern is hard to
+     spot. */
+  background-blend-mode: multiply, normal;
+  background-position: -140px 60px, 0 0;
+  background-size:
+    1500px auto,
+    calc(var(--grid-size) * 20) calc(var(--grid-size) * 10);
 }
 
 h1,
@@ -190,13 +200,22 @@ button:focus-visible {
   content: "";
   position: absolute;
   z-index: -1;
-  left: -4px;
-  right: -4px;
-  bottom: 0.06em;
-  height: 55%;
-  border-radius: 0.3em;
+  left: -0.18em;
+  right: -0.18em;
+  bottom: 0;
+  height: 68%;
   background: var(--highlight-band, var(--highlight-yellow));
-  transform: rotate(-1deg);
+  /* The shape, streaks and chisel ends of a real highlighter stroke
+     (scripts/make-highlighter.py), stretched to the word and tinted. */
+  -webkit-mask: url("../assets/paper/highlighter-1.webp") center / 100% 100% no-repeat;
+  mask: url("../assets/paper/highlighter-1.webp") center / 100% 100% no-repeat;
+}
+
+/* Not every swipe is the same: some start from the other side. */
+.highlight--green::before,
+.highlight--pink::before,
+.highlight--purple::before {
+  transform: scaleX(-1);
 }
 
 .highlight--yellow { --highlight-band: var(--highlight-yellow); }
