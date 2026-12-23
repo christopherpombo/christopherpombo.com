@@ -48,8 +48,25 @@ body {
   /* A real sheet of engineering graph paper: a scan (CC0, Wikimedia Commons),
      recolored to the site's blue and cut to repeat. One square = --grid-size;
      the tile is 20 x 10 squares at 2x. Rebuild: scripts/make-graph-paper.py. */
-  background-image: url("../assets/paper/graph-paper.webp");
-  background-size: calc(var(--grid-size) * 20) calc(var(--grid-size) * 10);
+  background-image:
+    url("../assets/paper/tape-1.webp"),
+    url("../assets/paper/tape-2.webp"),
+    url("../assets/paper/scuffs.webp"),
+    url("../assets/paper/graph-paper.webp");
+  /* Wear on top of the sheet (scripts/make-paper-wear.py): two bits of tape,
+     placed once, and a layer of real scratches that repeats on a different
+     rhythm from the paper so the pattern is hard to spot. */
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  background-position:
+    right 6vw top 150px,
+    left 3vw top 1180px,
+    -140px 60px,
+    0 0;
+  background-size:
+    118px auto,
+    118px auto,
+    1000px auto,
+    calc(var(--grid-size) * 20) calc(var(--grid-size) * 10);
 }
 
 h1,

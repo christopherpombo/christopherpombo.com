@@ -15,6 +15,10 @@ truly needs it.
   scan first), never by hand. html is the plain base
   color so overscroll matches. Header/footer sit on the base color with a
   1.5px navy rule.
+- Wear on the paper (his reference: a scuffed cutting mat): a layer of real
+  scratches (scuffs.webp, repeats every 1000px, off the paper's rhythm) and
+  two bits of masking tape placed once (tape-1/2.webp), all body background
+  layers. Both come from free Unsplash photos via scripts/make-paper-wear.py.
 - Ink: navy #1C2B4A for text, borders, filled buttons, and device bezels.
   Muted text #4A5878.
 - Accent: red #B23A31 — used ONLY for small labels/eyebrows, list arrows,
