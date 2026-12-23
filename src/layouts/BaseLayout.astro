@@ -157,9 +157,10 @@ const ogImageUrl = new URL(image, Astro.site);
     min-height: 100vh;
   }
 
+  /* No bar and no rule: the name and nav sit straight on the mat, so the top
+     of the page is one surface with the rest. */
   .site-header {
-    border-bottom: var(--border);
-    background: var(--color-paper);
+    text-shadow: var(--shadow-text);
   }
 
   .site-header__inner {
