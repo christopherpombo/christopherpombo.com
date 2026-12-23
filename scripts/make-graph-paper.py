@@ -9,8 +9,9 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 src, out = sys.argv[1], sys.argv[2]
 SQ_X, SQ_Y, PX = 20, 10, 48           # squares per tile, output px per square (2x of 24)
 PAPER = np.array([247, 249, 252.0])   # site paper
-INK = np.array([220, 229, 242.0])     # blue the full-strength line reaches
-LINE_GAIN, GRAIN_GAIN, MAX_INK = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0, 1.6, 1.0
+INK = np.array([206, 218, 237.0])     # blue the full-strength line reaches
+LINE_GAIN, GRAIN_GAIN, MAX_INK = 1.0, 2.6, 1.0
+INK_GAMMA = 1.5                       # >1 lets the thin, worn parts of a line drop out
 
 im = np.asarray(Image.open(src).convert("RGB")).astype(float)
 ink = im[:, :, 1] - im[:, :, 0]            # green line: G well above R
@@ -45,10 +46,10 @@ def samp(a):
 L, K = samp(lum), samp(ink)
 
 # Even out scanner shading; keep fibres and ink texture.
-L = L / gaussian_filter(L, 40, mode="reflect")
+L = L / gaussian_filter(L, 110, mode="reflect")   # keeps creases and mottling, drops the big blotches that would visibly repeat
 K = np.clip(K - gaussian_filter(K, 60, mode="reflect") * 0 - np.percentile(K, 20), 0, None)
 K = K / np.percentile(K, 99.5)
-grain = (L - 1.0) * (1 - np.clip(K * 3, 0, 1))  # fibre texture away from the lines
+grain = (L - 1.0) * (1 - np.clip(gaussian_filter(K, 1.2) * 5, 0, 1))  # fibre texture away from the lines
 
 # Seam blend: cross-fade each edge with the content one tile away.
 def seam(a):
@@ -58,7 +59,7 @@ def seam(a):
     core = a[M:M + H, :].copy()
     core[:M // 2] = 0  # placeholder, replaced below
     a2 = a[M:M + H].copy()
-    half = M // 2; t = np.linspace(0.5, 1, half)[:, None]
+    half = M; t = np.linspace(0.5, 1, half)[:, None]
     a2[:half] = a[M:M + half] * t + a[M + H:M + H + half] * (1 - t)
     a2[-half:] = a[M + H - half:M + H] * t[::-1] + a[M - half:M] * (1 - t[::-1])
     b = a2[:, M:M + Wd].copy(); t = t.T
@@ -67,7 +68,7 @@ def seam(a):
     return b
 K, grain = seam(K), seam(grain)
 
-a = np.clip(K * LINE_GAIN, 0, MAX_INK)[..., None]
+a = np.clip(K ** INK_GAMMA * LINE_GAIN, 0, MAX_INK)[..., None]
 rgb = PAPER * (1 - a) + INK * a
 rgb = rgb * (1 + GRAIN_GAIN * grain[..., None])
 Image.fromarray(np.clip(rgb, 0, 255).round().astype(np.uint8)).save(out, quality=82, method=6)
