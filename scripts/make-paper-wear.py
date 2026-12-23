@@ -8,7 +8,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 scr, tape, out = sys.argv[1:4]
-CREASE = 0.5      # how hard the folds and fibres show
+CREASE = 0.42      # how hard the folds and fibres show
 
 # --- Creases: a photo of a softly wrinkled sheet -> a shading layer (CSS multiplies it over the grid).
 g = np.asarray(Image.open(scr).convert("L")).astype(float)
@@ -21,7 +21,8 @@ def wrap(a, ov, axis):                                      # cross-fade the far
     out = a[:n].copy(); out[:ov] = a[:ov] * t + a[n:] * (1 - t)
     return np.moveaxis(out, 0, axis)
 g = wrap(wrap(g, 220, 0), 220, 1)
-shade = 1 + (g - np.percentile(g, 80)) * CREASE
+g = ndi.gaussian_filter(g, 1.6)                             # folds only: drop the specks and grit
+shade = 1 + (g - np.percentile(g, 90)) * CREASE
 im = Image.fromarray(np.clip(shade * 255, 0, 255).round().astype(np.uint8))
 im.save(out + "creases.webp", quality=62, method=6)
 print("creases", im.size)

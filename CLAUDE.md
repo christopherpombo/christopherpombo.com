@@ -7,14 +7,17 @@ truly needs it.
 ## Design system: "Field Notes" (tokens in src/styles/tokens.css)
 - Background: a real sheet of engineering graph paper on the whole page — a
   CC0 scan from Wikimedia Commons ("Engineering paper with ruler (cropped
-  scan).png"), recolored from green to the site's blue on the #F7F9FC paper
-  and cut into a repeating 20 x 10 square tile (src/assets/paper/
-  graph-paper.webp; 24px squares, heavier line every fifth). Lines are tinted
-  no darker than #DCE5F2 so the red still clears 4.5:1. Rebuild it with
-  scripts/make-graph-paper.py (Python with pillow, numpy, scipy; download the
-  scan first), never by hand. html is the plain base
-  color so overscroll matches. Header/footer sit on the base color with a
-  1.5px navy rule.
+  scan).png"), recolored from green to a printed-ink blue (#80B8EE at full
+  strength) on the #F7F9FC paper and cut into a repeating 20 x 10 square tile
+  (src/assets/paper/graph-paper.webp; 32px squares, heavier line every
+  fifth). His reference is a close-up of school graph paper: bold, slightly
+  fuzzy blue lines on clean paper, not dirty. The lines are darker than the
+  old #DCE5F2 grid, so small red text no longer clears 4.5:1 where it
+  crosses one (his look takes priority; revisit if he asks about
+  readability). Rebuild with scripts/make-graph-paper.py (Python with
+  pillow, numpy, scipy; download the scan first), never by hand. html is
+  the plain base color so overscroll matches. Header/footer sit on the base
+  color with a 1.5px navy rule.
 - Wear on the paper: it must read as paper, not a scratched surface (his
   call). The soft creases and fibres of a real sheet (creases.webp,
   multiplied over the grid, repeating off the paper's rhythm) and two bits

@@ -7,11 +7,11 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates
 
 src, out = sys.argv[1], sys.argv[2]
-SQ_X, SQ_Y, PX = 20, 10, 48           # squares per tile, output px per square (2x of 24)
+SQ_X, SQ_Y, PX = 20, 10, 64           # squares per tile, output px per square (2x of 32)
 PAPER = np.array([247, 249, 252.0])   # site paper
-INK = np.array([206, 218, 237.0])     # blue the full-strength line reaches
-LINE_GAIN, GRAIN_GAIN, MAX_INK = 1.0, 2.6, 1.0
-INK_GAMMA = 1.5                       # >1 lets the thin, worn parts of a line drop out
+INK = np.array([128, 184, 238.0])     # printed-ink blue, as on school graph paper     # blue the full-strength line reaches
+LINE_GAIN, GRAIN_GAIN, MAX_INK = 1.0, 1.1, 1.0
+INK_GAMMA = 1.15                       # >1 lets the thin, worn parts of a line drop out
 
 im = np.asarray(Image.open(src).convert("RGB")).astype(float)
 ink = im[:, :, 1] - im[:, :, 0]            # green line: G well above R
@@ -46,7 +46,7 @@ def samp(a):
 L, K = samp(lum), samp(ink)
 
 # Even out scanner shading; keep fibres and ink texture.
-L = L / gaussian_filter(L, 110, mode="reflect")   # keeps creases and mottling, drops the big blotches that would visibly repeat
+L = L / gaussian_filter(L, 45, mode="reflect")   # keeps creases and mottling, drops the big blotches that would visibly repeat
 K = np.clip(K - gaussian_filter(K, 60, mode="reflect") * 0 - np.percentile(K, 20), 0, None)
 K = K / np.percentile(K, 99.5)
 grain = (L - 1.0) * (1 - np.clip(gaussian_filter(K, 1.2) * 5, 0, 1))  # fibre texture away from the lines
