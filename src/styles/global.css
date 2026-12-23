@@ -185,45 +185,11 @@ button:focus-visible {
   padding: 0.125rem var(--space-2);
 }
 
-/* Highlighter marker behind a key word (Highlight.astro, or a raw span in
-   markdown headings). The band is a pseudo-element, so screen readers get the
-   plain word. inline-block keeps the word and its band on one line together;
-   isolation keeps the band above card backgrounds but behind the text. */
+/* The highlighter is retired (his call 2026-12-22): the word renders plain.
+   The class stays so the Highlight component and markdown spans keep working. */
 .highlight {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-  color: var(--color-ink);
+  color: inherit;
 }
-
-.highlight::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -0.18em;
-  right: -0.18em;
-  bottom: 0;
-  height: 68%;
-  background: var(--highlight-band, var(--highlight-yellow));
-  /* The shape, streaks and chisel ends of a real highlighter stroke
-     (scripts/make-highlighter.py), stretched to the word and tinted. */
-  -webkit-mask: url("../assets/paper/highlighter-1.webp") center / 100% 100% no-repeat;
-  mask: url("../assets/paper/highlighter-1.webp") center / 100% 100% no-repeat;
-}
-
-/* Not every swipe is the same: some start from the other side. */
-.highlight--green::before,
-.highlight--pink::before,
-.highlight--purple::before {
-  transform: scaleX(-1);
-}
-
-.highlight--yellow { --highlight-band: var(--highlight-yellow); }
-.highlight--green { --highlight-band: var(--highlight-green); }
-.highlight--blue { --highlight-band: var(--highlight-blue); }
-.highlight--pink { --highlight-band: var(--highlight-pink); }
-.highlight--orange { --highlight-band: var(--highlight-orange); }
-.highlight--purple { --highlight-band: var(--highlight-purple); }
 
 /* Navy iPhone-style frame for app screenshots. */
 .device {

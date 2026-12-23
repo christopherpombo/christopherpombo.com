@@ -146,12 +146,6 @@ const ogImageUrl = new URL(image, Astro.site);
           ))}
         </ul>
       </div>
-      <!-- Required by the photo's license (CC BY 2.0): see Highlighter in CLAUDE.md. -->
-      <p class="site-footer__credit container">
-        Highlighter stroke adapted from a photo by{" "}
-        <a href="https://commons.wikimedia.org/wiki/File:Artful_highlighter_pens_drawing_on_paper.jpg" target="_blank" rel="noopener noreferrer">photosteve101</a>,{" "}
-        <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.
-      </p>
     </footer>
   </body>
 </html>
@@ -249,16 +243,6 @@ const ogImageUrl = new URL(image, Astro.site);
     letter-spacing: var(--letter-spacing-mono);
     text-transform: uppercase;
     color: var(--color-text-muted);
-  }
-
-  .site-footer__credit {
-    padding-bottom: var(--space-4);
-    font-size: var(--font-size-label);
-    color: var(--color-text-muted);
-  }
-
-  .site-footer__credit a {
-    color: inherit;
   }
 
   .footer-links {
