@@ -9,11 +9,7 @@ import { findWord, splitOnWord } from "../data/highlight";
 import { contactLinks } from "../data/links";
 import { projectScreenshots } from "../data/project-screenshots";
 import { publishedProjects } from "../data/projects";
-import desertRide from "../assets/about/desert-ride.jpg";
-import ocpBeret from "../assets/about/ocp-beret.jpg";
-import lake from "../assets/about/lake.jpg";
 import hike from "../assets/about/hike.jpg";
-import portrait from "../assets/about/portrait.jpg";
 
 const projects = await publishedProjects();
 const featured = projects.find((entry) => entry.data.featured) ?? projects[0];
@@ -32,7 +28,8 @@ const taglineSentences = (featured?.data.tagline ?? "").split(/(?<=[.!?])\s+/).m
 
 const [mail, linkedIn] = contactLinks;
 
-// The About card crossfades through these, in order (CSS only; see .photo-stack).
+// One photo, his pick (2026-12-22). Add more here and the card crossfades through
+// them in order (CSS only; see .photo-stack).
 // Every file is pre-cropped to the card's 4:5 with the face centered across and
 // in the upper middle, so `position` is only for nudging a future photo.
 const aboutPhotos = [
