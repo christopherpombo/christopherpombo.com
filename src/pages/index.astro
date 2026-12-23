@@ -10,7 +10,7 @@ import { contactLinks } from "../data/links";
 import { projectScreenshots } from "../data/project-screenshots";
 import { publishedProjects } from "../data/projects";
 import hike from "../assets/about/hike.jpg";
-import hikeCutout from "../assets/about/hike-cutout.png";
+import portraitCutout from "../assets/about/berlin-cutout.png";
 
 const projects = await publishedProjects();
 const featured = projects.find((entry) => entry.data.featured) ?? projects[0];
@@ -81,8 +81,8 @@ const renderWidth = ({ width, height }: ImageMetadata) =>
       </svg>
       <div class="portrait__cut">
         <Image
-          src={hikeCutout}
-          alt="Christopher Pombo in an orange sweater and a backpack, smiling"
+          src={portraitCutout}
+          alt="Christopher Pombo in a black jacket and a cap, smiling and looking to the side"
           width={320}
           densities={[1, 2]}
           loading="eager"
