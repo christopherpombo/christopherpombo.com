@@ -1,22 +1,22 @@
 :root {
   /* Colors */
-  --color-paper: #f7f9fc;
+  --color-paper: #e9e6dd;
   /* The blue of the graph-paper lines (the scan is tinted to it); also the
      ledger rules. */
-  --color-grid: #dce5f2;
-  --color-surface: #ffffff;
+  --color-grid: #cfccc2;
+  --color-surface: #f4f2ec;
   --color-ink: #1c2b4a;
   --color-text: var(--color-ink);
   --color-text-muted: #4a5878;
   /* Darkened from the spec's #C8453B: that value is 4.56:1 on the paper but
      3.78:1 where small text crosses a grid line. #B23A31 clears 4.5:1 on the
      paper, the grid lines, and white. */
-  --color-accent: #b23a31;
+  --color-accent: #9a3028;
 
   /* Highlighter marker (Highlight.astro), at 70% so the grid shows through.
      Navy text clears 6.6:1 on all of them; muted text does not, so
      highlighted words are always navy. */
-  --highlight-yellow: rgb(245 213 71 / 0.7);
+  --highlight-yellow: rgb(226 190 70 / 0.75);
   --highlight-green: rgb(111 207 151 / 0.7);
   --highlight-blue: rgb(111 183 240 / 0.7);
   --highlight-pink: rgb(242 139 168 / 0.7);
