@@ -1,17 +1,17 @@
 :root {
   /* Colors */
-  --color-paper: #e9e6dd;
+  --color-paper: #25292c;
   /* The blue of the graph-paper lines (the scan is tinted to it); also the
      ledger rules. */
-  --color-grid: #cfccc2;
-  --color-surface: #f4f2ec;
-  --color-ink: #1c2b4a;
+  --color-grid: #4a5054;
+  --color-surface: #2f3438;
+  --color-ink: #ecece6;
   --color-text: var(--color-ink);
-  --color-text-muted: #4a5878;
+  --color-text-muted: #b9bfbf;
   /* Darkened from the spec's #C8453B: that value is 4.56:1 on the paper but
      3.78:1 where small text crosses a grid line. #B23A31 clears 4.5:1 on the
      paper, the grid lines, and white. */
-  --color-accent: #9a3028;
+  --color-accent: #62cf9c;
 
   /* Highlighter marker (Highlight.astro), at 70% so the grid shows through.
      Navy text clears 6.6:1 on all of them; muted text does not, so
@@ -54,8 +54,11 @@
   --border: var(--border-width) solid var(--color-ink);
   --rule: 1px solid var(--color-grid);
   --grid-size: 22px;
-  /* Offset navy shadow for the tilted photo card. */
-  --shadow-hard: 6px 6px 0 var(--color-ink);
+  /* Depth: things on the mat sit above it. One soft, deep shadow for objects
+     (photo, phones, cards) and a faint one under loose text. */
+  --color-bezel: #0d0f10;
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.45), 0 22px 44px -10px rgb(0 0 0 / 0.7);
+  --shadow-text: 0 1px 2px rgb(0 0 0 / 0.55), 0 8px 22px rgb(0 0 0 / 0.45);
 
   /* Layout */
   --max-width: 1100px;

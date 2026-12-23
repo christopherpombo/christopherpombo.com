@@ -246,10 +246,7 @@ const renderWidth = ({ width, height }: ImageMetadata) =>
     margin: 0;
     background: #f8f6f0;
     padding: 10px;
-    box-shadow:
-      0 1px 1px rgb(28 43 74 / 0.18),
-      0 6px 14px -4px rgb(28 43 74 / 0.24),
-      0 18px 30px -14px rgb(28 43 74 / 0.26);
+    box-shadow: var(--shadow-lift);
   }
 
   /* The photos stack in the card and crossfade; the keyframes, cycle length,
@@ -361,6 +358,7 @@ const renderWidth = ({ width, height }: ImageMetadata) =>
     list-style: none;
     padding: var(--space-2) var(--space-5);
     background: var(--color-surface);
+    box-shadow: var(--shadow-lift);
     border: var(--border);
   }
 

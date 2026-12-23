@@ -45,20 +45,22 @@ body {
   line-height: var(--line-height-body);
   color: var(--color-text);
   background-color: var(--color-paper);
-  /* A real sheet of engineering graph paper: a scan (CC0, Wikimedia Commons),
-     recolored to the site's blue and cut to repeat. One square = --grid-size;
-     the tile is 20 x 10 squares at 2x. Rebuild: scripts/make-graph-paper.py. */
+  /* A charcoal cutting mat, kept at a distance: the grid is a real scan of
+     engineering paper recolored (scripts/make-graph-paper.py), with faint real
+     scratches over it (scripts/make-mat-wear.py) and a soft darkening toward
+     the edges. All three stay put while the page scrolls, so the content
+     reads as floating above the mat. (iOS ignores the fixed part; fine.) */
   background-image:
-    url("../assets/paper/creases.webp"),
+    radial-gradient(ellipse 90% 80% at 50% 35%, transparent 45%, rgb(0 0 0 / 0.38) 100%),
+    url("../assets/paper/scuffs.webp"),
     url("../assets/paper/graph-paper.webp");
-  /* The creases of a real sheet (scripts/make-paper-wear.py), multiplied over
-     the grid and repeating on a different rhythm so the pattern is hard to
-     spot. */
-  background-blend-mode: multiply, normal;
-  background-position: -140px 60px, 0 0;
+  background-attachment: fixed;
+  background-position: center, -140px 60px, 0 0;
   background-size:
-    1500px auto,
+    100% 100%,
+    1100px auto,
     calc(var(--grid-size) * 20) calc(var(--grid-size) * 10);
+  background-repeat: no-repeat, repeat, repeat;
 }
 
 h1,
@@ -157,6 +159,7 @@ button:focus-visible {
 
 .btn--primary {
   background: var(--color-ink);
+  text-shadow: none;
   color: var(--color-surface);
 }
 
@@ -185,49 +188,16 @@ button:focus-visible {
   padding: 0.125rem var(--space-2);
 }
 
-/* Highlighter marker behind a key word (Highlight.astro, or a raw span in
-   markdown headings). The band is a pseudo-element, so screen readers get the
-   plain word. inline-block keeps the word and its band on one line together;
-   isolation keeps the band above card backgrounds but behind the text. */
+/* The highlighter is retired (his call 2026-12-22): the word renders plain.
+   The class stays so the Highlight component and markdown spans keep working. */
 .highlight {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-  color: var(--color-ink);
+  color: inherit;
 }
 
-.highlight::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -0.18em;
-  right: -0.18em;
-  bottom: 0;
-  height: 68%;
-  background: var(--highlight-band, var(--highlight-yellow));
-  /* The shape, streaks and chisel ends of a real highlighter stroke
-     (scripts/make-highlighter.py), stretched to the word and tinted. */
-  -webkit-mask: url("../assets/paper/highlighter-1.webp") center / 100% 100% no-repeat;
-  mask: url("../assets/paper/highlighter-1.webp") center / 100% 100% no-repeat;
-}
-
-/* Not every swipe is the same: some start from the other side. */
-.highlight--green::before,
-.highlight--pink::before,
-.highlight--purple::before {
-  transform: scaleX(-1);
-}
-
-.highlight--yellow { --highlight-band: var(--highlight-yellow); }
-.highlight--green { --highlight-band: var(--highlight-green); }
-.highlight--blue { --highlight-band: var(--highlight-blue); }
-.highlight--pink { --highlight-band: var(--highlight-pink); }
-.highlight--orange { --highlight-band: var(--highlight-orange); }
-.highlight--purple { --highlight-band: var(--highlight-purple); }
-
-/* Navy iPhone-style frame for app screenshots. */
+/* Phone frame for app screenshots, lifted off the mat. */
 .device {
-  background: var(--color-ink);
+  background: var(--color-bezel);
+  box-shadow: var(--shadow-lift);
   border-radius: 36px;
   padding: 4px;
 }
